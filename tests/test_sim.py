@@ -98,7 +98,7 @@ def test_lidar_hits_box_within_its_height():
     pts, lab = simulate_lidar(car_scene(face_x=4.0), np.random.default_rng(0))
     on = pts[lab == 0]
     assert len(on) > 50
-    assert on[:, 2].max() <= 1.5 + 0.05 and on[:, 0].min() >= 4.0 - 0.06
+    assert on[:, 2].max() <= 1.5 + 0.1 and on[:, 0].min() >= 4.0 - 0.1  # range noise sigma 0.02 m
 
 
 def test_lidar_full_dropout():

@@ -49,14 +49,14 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           source ros2_ws/install/setup.bash
           export PYTHONPATH="$GITHUB_WORKSPACE:$PYTHONPATH"
-          ros2 launch upl_perception perception.launch.py > launch.log 2>&1 &
+          timeout -s INT 300 ros2 launch upl_perception perception.launch.py > launch.log 2>&1 &
           LAUNCH_PID=$!
           set +e
           timeout 90 ros2 topic echo --once /ultrasonic/distances std_msgs/msg/Float32MultiArray > distances.txt; a=$?
           timeout 60 ros2 topic echo --once /objects_3d std_msgs/msg/String > objects.txt; b=$?
           timeout 60 ros2 topic echo --once --no-arr /occupancy nav_msgs/msg/OccupancyGrid > occupancy.txt; c=$?
-          kill -INT $LAUNCH_PID
-          wait $LAUNCH_PID
+          kill -TERM $LAUNCH_PID 2>/dev/null; pkill -TERM -f lib/upl_perception 2>/dev/null
+          sleep 3
           echo "--- launch log"; cat launch.log
           echo "--- /ultrasonic/distances"; cat distances.txt
           echo "--- /objects_3d"; head -c 3000 objects.txt; echo
