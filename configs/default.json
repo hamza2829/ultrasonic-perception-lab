@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "scene": {"n_min": 2, "n_max": 5, "temp_range": [-10.0, 35.0]},
+  "ultrasonic": {
+    "n_pings": 3, "n_cone_rays": 15, "time_jitter_s": 3e-05, "dropout_prob": 0.08,
+    "multipath_prob": 0.15, "multipath_factor": [1.4, 2.2], "noise_echoes_mean": 1.0,
+    "noise_amp": 0.01, "amp_lognorm_sigma": 0.3, "listen_time_s": 0.04
+  },
+  "lidar": {
+    "n_azimuth": 360, "az_fov_deg": 120.0, "elev_min_deg": -15.0, "elev_max_deg": 5.0,
+    "n_channels": 16, "max_range": 30.0, "range_sigma": 0.02, "dropout_prob": 0.05
+  },
+  "estimator": {"threshold": 0.03, "min_valid": 2, "assumed_temp_c": 20.0, "temp_sensor_sigma_c": 1.0},
+  "detector": {"z_ground": 0.08, "radius": 0.45, "min_points": 3},
+  "occupancy": {"resolution": 0.1, "x_min": 0.0, "x_max": 16.0, "y_min": -8.0, "y_max": 8.0},
+  "match_dist": 1.0,
+  "ml": {"test_size": 0.3, "n_estimators": 200}
+}
